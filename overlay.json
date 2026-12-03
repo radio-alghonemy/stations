@@ -1,5 +1,5 @@
 {
- "version": 17,
+ "version": 18,
  "replace": [
   {
    "id": "Egypt|OmniRadio - Sheikh Mahmoud Ali Al-Banna (الشيخ محمود علي البنا)",
@@ -141,6 +141,48 @@
    "codec": "MP3",
    "bitrate": 64,
    "homepage": "https://sarabic.ae/"
+  },
+  {
+   "id": "International|RRI Voice of Indonesia - صوت إندونيسيا",
+   "stream_url": "https://stream-node0.rri.co.id/streaming/25/9125/voi.mp3",
+   "codec": "AAC",
+   "bitrate": 128,
+   "homepage": "https://voinews.id/"
+  },
+  {
+   "id": "International|BBC World Service - بي بي سي العالمية",
+   "stream_url": "https://as-hls-ww-live.akamaized.net/pool_87948813/live/ww/bbc_world_service/bbc_world_service.isml/bbc_world_service-audio=320000.norewind.m3u8",
+   "codec": "HLS/AAC",
+   "bitrate": 320,
+   "homepage": "https://www.bbc.com/worldservice"
+  },
+  {
+   "id": "International|NHK World Radio Japan - راديو اليابان العالمي",
+   "stream_url": "https://masterpl.hls.nhkworld.jp/hls/r1/live/master.m3u8",
+   "codec": "HLS/AAC",
+   "bitrate": 96,
+   "homepage": "https://www3.nhk.or.jp/nhkworld/"
+  },
+  {
+   "id": "International|Monte Carlo Doualiya - مونت كارلو الدولية",
+   "stream_url": "https://montecarlodoualiya128k.ice.infomaniak.ch/mc-doualiya.mp3",
+   "codec": "MP3",
+   "bitrate": 128,
+   "homepage": "https://www.mc-doualiya.com/"
+  },
+  {
+   "id": "International|RFI Monde - إذاعة فرنسا الدولية",
+   "stream_url": "https://rfiafrique64k.ice.infomaniak.ch/rfimonde-64.mp3",
+   "codec": "MP3",
+   "bitrate": 64,
+   "homepage": "https://www.rfi.fr/"
+  },
+  {
+   "id": "International|Radio Prague International - إذاعة براغ الدولية",
+   "stream_url": "https://rozhlas.stream/radio_prague_int_high.aac",
+   "codec": "AAC",
+   "bitrate": 192,
+   "homepage": "https://english.radio.cz/"
   }
  ],
  "remove": [
@@ -1424,7 +1466,7 @@
   "The Comoros": 5,
   "Arabic TV (audio)": 213,
   "Satellite Radio": 20,
-  "International": 8,
+  "International": 13,
   "france": 2964,
   "united-kingdom-of-great-britain-and-northern-ireland": 2284,
   "australia": 1447,
