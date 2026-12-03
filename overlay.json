@@ -1,5 +1,5 @@
 {
- "version": 16,
+ "version": 17,
  "replace": [
   {
    "id": "Egypt|OmniRadio - Sheikh Mahmoud Ali Al-Banna (الشيخ محمود علي البنا)",
@@ -78,7 +78,71 @@
    "codec": "HLS/AAC"
   }
  ],
- "add": [],
+ "add": [
+  {
+   "id": "indonesia|RRI Voice of Indonesia (صوت إندونيسيا)",
+   "stream_url": "https://stream-node0.rri.co.id/streaming/25/9125/voi.mp3",
+   "codec": "AAC",
+   "bitrate": 128,
+   "homepage": "https://voinews.id/"
+  },
+  {
+   "id": "united-kingdom-of-great-britain-and-northern-ireland|BBC World Service",
+   "stream_url": "https://as-hls-ww-live.akamaized.net/pool_87948813/live/ww/bbc_world_service/bbc_world_service.isml/bbc_world_service-audio=320000.norewind.m3u8",
+   "codec": "HLS/AAC",
+   "bitrate": 320,
+   "homepage": "https://www.bbc.com/worldservice"
+  },
+  {
+   "id": "united-kingdom-of-great-britain-and-northern-ireland|BBC Arabic (بي بي سي عربي)",
+   "stream_url": "https://a.files.bbci.co.uk/ms6/live/3441A116-B12E-4D2F-ACA8-C1984642FA4B/audio/simulcast/hls/nonuk/pc_hd_abr_v2/aks/bbc_arabic_radio.m3u8",
+   "codec": "HLS/AAC",
+   "bitrate": 96,
+   "homepage": "https://www.bbc.com/arabic"
+  },
+  {
+   "id": "jp|NHK World Radio Japan",
+   "stream_url": "https://masterpl.hls.nhkworld.jp/hls/r1/live/master.m3u8",
+   "codec": "HLS/AAC",
+   "bitrate": 96,
+   "homepage": "https://www3.nhk.or.jp/nhkworld/"
+  },
+  {
+   "id": "mc|Monte Carlo Doualiya (مونت كارلو الدولية)",
+   "stream_url": "https://montecarlodoualiya128k.ice.infomaniak.ch/mc-doualiya.mp3",
+   "codec": "MP3",
+   "bitrate": 128,
+   "homepage": "https://www.mc-doualiya.com/"
+  },
+  {
+   "id": "france|RFI Monde",
+   "stream_url": "https://rfiafrique64k.ice.infomaniak.ch/rfimonde-64.mp3",
+   "codec": "MP3",
+   "bitrate": 64,
+   "homepage": "https://www.rfi.fr/"
+  },
+  {
+   "id": "ro|Radio Romania International",
+   "stream_url": "http://stream2.srr.ro:8052/;",
+   "codec": "MP3",
+   "bitrate": 128,
+   "homepage": "https://www.rri.ro/"
+  },
+  {
+   "id": "cz|Radio Prague International",
+   "stream_url": "https://rozhlas.stream/radio_prague_int_high.aac",
+   "codec": "AAC",
+   "bitrate": 192,
+   "homepage": "https://english.radio.cz/"
+  },
+  {
+   "id": "russian-federation|Sputnik Arabic (سبوتنيك عربي)",
+   "stream_url": "https://nfw.ria.ru/flv/audio.aspx?ID=53617840&type=mp3",
+   "codec": "MP3",
+   "bitrate": 64,
+   "homepage": "https://sarabic.ae/"
+  }
+ ],
  "remove": [
   "Lebanon|Maestro FM 90.9",
   "Lebanon|Radio Voice of Van - Vanatsayn",
