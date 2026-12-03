@@ -1,5 +1,5 @@
 {
- "version": 18,
+ "version": 19,
  "replace": [
   {
    "id": "Egypt|OmniRadio - Sheikh Mahmoud Ali Al-Banna (الشيخ محمود علي البنا)",
@@ -183,6 +183,20 @@
    "codec": "AAC",
    "bitrate": 192,
    "homepage": "https://english.radio.cz/"
+  },
+  {
+   "id": "International|BBC Arabic HD - بي بي سي عربي (جودة أعلى)",
+   "stream_url": "https://a.files.bbci.co.uk/ms6/live/3441A116-B12E-4D2F-ACA8-C1984642FA4B/audio/simulcast/hls/nonuk/pc_hd_abr_v2/aks/bbc_arabic_radio.m3u8",
+   "codec": "HLS/AAC",
+   "bitrate": 96,
+   "homepage": "https://www.bbc.com/arabic"
+  },
+  {
+   "id": "International|Radio Romania International - صوت رومانيا العالمي (رابط رسمي)",
+   "stream_url": "http://stream2.srr.ro:8052/;",
+   "codec": "MP3",
+   "bitrate": 128,
+   "homepage": "https://www.rri.ro/"
   }
  ],
  "remove": [
@@ -1466,7 +1480,7 @@
   "The Comoros": 5,
   "Arabic TV (audio)": 213,
   "Satellite Radio": 20,
-  "International": 13,
+  "International": 15,
   "france": 2964,
   "united-kingdom-of-great-britain-and-northern-ireland": 2284,
   "australia": 1447,
