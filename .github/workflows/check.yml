@@ -1,0 +1,43 @@
+name: daily-station-check
+on:
+  schedule:
+    - cron: '23 3 * * *'   # 03:23 UTC daily (off the top of the hour)
+  workflow_dispatch:        # manual run from the Actions tab
+    inputs:
+      dry_run:
+        description: 'dry run: probe and report only, write nothing'
+        type: boolean
+        default: false
+permissions:
+  contents: write
+concurrency:
+  group: daily-station-check
+  cancel-in-progress: false
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: run checker
+        run: python3 checker.py --report check-report.json ${{ inputs.dry_run && '--dry-run' || '' }}
+      - name: show report
+        if: always()
+        run: cat check-report.json || true
+      - name: commit results
+        if: ${{ !inputs.dry_run }}
+        run: |
+          git config user.name "station-checker"
+          git config user.email "station-checker@users.noreply.github.com"
+          git add -A overlay.json version.json
+          if [ -f health.json ]; then git add -A health.json; fi
+          if git diff --cached --quiet; then
+            echo "no changes to commit"
+            exit 0
+          fi
+          ver=$(python3 -c "import json;print(json.load(open('version.json'))['version'])")
+          git commit -m "daily link check (v$ver)"
+          git push
