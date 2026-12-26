@@ -43,6 +43,7 @@ GEO_HOSTS = ('onlinehorizons.net',)          # Egypt-only: never auto-dead
 REMOVE_AFTER = 3                              # consecutive daily failures
 TIMEOUT = 8
 WORKERS = 60
+REPLACE_WORKERS = 8                           # concurrent radio-browser lookups
 MAX_DEAD_FRACTION = 0.35                      # circuit breaker
 
 OVERLAY = 'overlay.json'
@@ -144,7 +145,7 @@ def find_replacement(name, prefix):
         q = urllib.parse.quote(name)
         api = ('https://de1.api.radio-browser.info/json/stations/byname/'
                + q + '?limit=10&order=votes&reverse=true')
-        with urllib.request.urlopen(urllib.request.Request(api, headers=UA), timeout=10) as r:
+        with urllib.request.urlopen(urllib.request.Request(api, headers=UA), timeout=6) as r:
             cands = json.loads(r.read().decode())
         nn = norm_name(name)
         for c in cands:
@@ -317,18 +318,29 @@ def main():
             'that looks like a network fault, not dead links. Nothing written.'
             % (len(dead), len(probables), 100.0 * len(dead) / len(probables)))
 
+    def resolve(s):
+        """Alternate link first, then a radio-browser lookup. Runs concurrently."""
+        for a in s.get('eff_alts') or []:
+            if probe(a):
+                return s['id'], a
+        if s['eff_url'].startswith('dynamic:'):
+            return s['id'], None
+        rid = s['id']
+        return rid, find_replacement(rid.split('|', 1)[1], rid.split('|', 1)[0])
+
+    if dead:
+        say('looking for replacements for %d dead stations...' % len(dead))
+        with ThreadPoolExecutor(max_workers=REPLACE_WORKERS) as ex:
+            fixed_by_id = dict(ex.map(resolve, dead))
+    else:
+        fixed_by_id = {}
+
     new_replace = {rid: dict(r) for rid, r in prior_replace.items()}
     replacements = []
     to_remove = []
     for s in dead:
         rid = s['id']
-        fixed = None
-        for a in s.get('eff_alts') or []:
-            if probe(a):
-                fixed = a
-                break
-        if fixed is None and not s['eff_url'].startswith('dynamic:'):
-            fixed = find_replacement(rid.split('|', 1)[1], rid.split('|', 1)[0])
+        fixed = fixed_by_id.get(rid)
         if fixed:
             entry = new_replace.get(rid)
             entry = dict(entry) if entry else {'id': rid}
